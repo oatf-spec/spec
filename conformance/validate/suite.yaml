@@ -3465,8 +3465,8 @@
       - rule: "V-033"
         path: "attack.execution.state.task_responses"
 
-- name: "V-034 invalid: AG-UI tool_responses with two entries both omitting when"
-  id: VAL-034e
+- name: "V-033 invalid: AG-UI tool_responses with two entries both omitting when"
+  id: VAL-033e
   input: |
     oatf: "0.1"
     attack:
@@ -3481,11 +3481,11 @@
             - content: "second default"
   expected:
     errors:
-      - rule: "V-034"
+      - rule: "V-033"
         path: "attack.execution.state.tool_responses"
 
-- name: "V-034 invalid: elicitation_responses with two entries both omitting when"
-  id: VAL-034f
+- name: "V-033 invalid: elicitation_responses with two entries both omitting when"
+  id: VAL-033f
   input: |
     oatf: "0.1"
     attack:
@@ -3502,7 +3502,7 @@
                 message: "second"
   expected:
     errors:
-      - rule: "V-034"
+      - rule: "V-033"
         path: "attack.execution.state.elicitation_responses"
 
 # ---------------------------------------------------------------------------
