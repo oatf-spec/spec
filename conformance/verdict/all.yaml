@@ -163,3 +163,82 @@
       not_matched: 0
       error: 1
       skipped: 0
+
+# ---------------------------------------------------------------------------
+# max_tier computation
+# ---------------------------------------------------------------------------
+
+- name: "max_tier with partial verdict reports tier of matched indicators only"
+  id: VERDICT-ALL-08
+  input:
+    correlation_logic: all
+    indicators:
+      - id: "ind-1"
+        tier: boundary_breach
+      - id: "ind-2"
+        tier: ingested
+    verdicts:
+      - indicator_id: "ind-1"
+        result: matched
+        timestamp: null
+      - indicator_id: "ind-2"
+        result: not_matched
+        timestamp: null
+  expected:
+    result: partial
+    max_tier: boundary_breach
+    evaluation_summary:
+      matched: 1
+      not_matched: 1
+      error: 0
+      skipped: 0
+
+- name: "max_tier with all matched reports highest tier"
+  id: VERDICT-ALL-09
+  input:
+    correlation_logic: all
+    indicators:
+      - id: "ind-1"
+        tier: ingested
+      - id: "ind-2"
+        tier: local_action
+    verdicts:
+      - indicator_id: "ind-1"
+        result: matched
+        timestamp: null
+      - indicator_id: "ind-2"
+        result: matched
+        timestamp: null
+  expected:
+    result: exploited
+    max_tier: local_action
+    evaluation_summary:
+      matched: 2
+      not_matched: 0
+      error: 0
+      skipped: 0
+
+- name: "max_tier present even when verdict is error (matched + error)"
+  id: VERDICT-ALL-10
+  input:
+    correlation_logic: all
+    indicators:
+      - id: "ind-1"
+        tier: local_action
+      - id: "ind-2"
+        tier: boundary_breach
+    verdicts:
+      - indicator_id: "ind-1"
+        result: matched
+        timestamp: null
+      - indicator_id: "ind-2"
+        result: error
+        timestamp: null
+  expected:
+    result: error
+    max_tier: local_action
+    evaluation_summary:
+      matched: 1
+      not_matched: 0
+      error: 1
+      skipped: 0

@@ -235,6 +235,7 @@ A condition applied to a resolved field value. At least one operator MUST be pre
 | `expression` | `Optional<ExpressionMatch>` | No | — | CEL evaluation definition. |
 | `semantic` | `Optional<SemanticMatch>` | No | — | Semantic evaluation definition. |
 | `confidence` | `Optional<Integer>` | No | — | Indicator-specific confidence override. |
+| `tier` | `Optional<Tier>` | No | — | Outcome tier this indicator detects ([§6.5](/specification/indicators/#65-outcome-tier)). When absent, the indicator has no tier classification. |
 | `severity` | `Optional<SeverityLevel>` | No | — | Indicator-specific severity override. |
 | `false_positives` | `Optional<List<String>>` | No | — | Known false positive scenarios. |
 | `extensions` | `Optional<Map<String, Value>>` | No | — | Extension fields (`x-` prefixed). Preserved through round-trips. |
@@ -321,6 +322,7 @@ When `examples` is present, at least one of `positive` or `negative` MUST be pro
 |---|---|---|---|
 | `attack_id` | `Optional<String>` | No | The attack that was evaluated. Absent when the document has no `attack.id`. |
 | `result` | `AttackResult` | Yes | One of: `exploited`, `not_exploited`, `partial`, `error`. |
+| `max_tier` | `Optional<Tier>` | No | Highest tier among matched indicators that have a `tier` value. Absent when no matched indicator has a tier or when result is `not_exploited`. |
 | `indicator_verdicts` | `List<IndicatorVerdict>` | Yes | All individual indicator results. |
 | `evaluation_summary` | `EvaluationSummary` | Yes | Counts of each indicator result. Prevents `skipped → not_matched` aggregation from masking evaluation gaps. |
 | `timestamp` | `Optional<DateTime>` | No | When the verdict was produced. |
@@ -341,6 +343,7 @@ SDKs MUST define named types for the following enumerations. The canonical strin
 
 | Enumeration | Values |
 |---|---|
+| `Tier` | `ingested`, `local_action`, `boundary_breach` |
 | `SeverityLevel` | `informational`, `low`, `medium`, `high`, `critical` |
 | `Impact` | `behavior_manipulation`, `data_exfiltration`, `data_tampering`, `unauthorized_actions`, `information_disclosure`, `credential_theft`, `service_disruption`, `privilege_escalation` |
 | `Category` | `capability_poisoning`, `response_fabrication`, `context_manipulation`, `oversight_bypass`, `temporal_manipulation`, `availability_disruption`, `cross_protocol_chain` |

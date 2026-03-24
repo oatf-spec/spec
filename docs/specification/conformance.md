@@ -5,7 +5,7 @@ description: "Document conformance rules, tool conformance requirements, and par
 
 ## 11.1 Document Conformance
 
-A conforming OATF document MUST satisfy all structural requirements in this section. The [SDK specification](/sdk/) ([§3.2](/sdk/entry-points/)) assigns stable rule identifiers (V-001 through V-049) to conformance requirements across this specification and provides a complete mapping from rule identifiers to their normative section references. Conformance test suites reference these identifiers. The numbered rules below define the structural requirements; additional V-rules cover field-level validation constraints defined in their respective sections ([§4](/specification/document-structure/) through [§7](/specification/protocol-bindings/)).
+A conforming OATF document MUST satisfy all structural requirements in this section. The [SDK specification](/sdk/) ([§3.2](/sdk/entry-points/)) assigns stable rule identifiers (V-001 through V-050) to conformance requirements across this specification and provides a complete mapping from rule identifiers to their normative section references. Conformance test suites reference these identifiers. The numbered rules below define the structural requirements; additional V-rules cover field-level validation constraints defined in their respective sections ([§4](/specification/document-structure/) through [§7](/specification/protocol-bindings/)).
 
 **Core structure**
 
@@ -13,7 +13,7 @@ A conforming OATF document MUST satisfy all structural requirements in this sect
 2. MUST declare `oatf: "0.1"`. Documents SHOULD place it as the first key (see [§4.1](/specification/document-structure/#41-top-level-schema)).
 3. MUST contain exactly one `attack` object.
 4. MUST include `attack.execution`.
-5. MUST use only valid values for closed enumerations defined in this specification: `severity.level`, `attack.status`, `impact`, `classification.category`, `correlation.logic`, `extractor.source`, `extractor.type`, and `mapping.relationship`. Mode values (`execution.mode`, `actor.mode`, `phase.mode`) are open: they MUST match the pattern `[a-z][a-z0-9_]*_(server|client)` but are not restricted to modes defined in this version. Protocol values (`indicator.protocol`) MUST match the pattern `[a-z][a-z0-9_]*`. Surface and event values for recognized protocol bindings SHOULD produce warnings for unrecognized values; for unrecognized bindings, tools MUST skip surface and event validation.
+5. MUST use only valid values for closed enumerations defined in this specification: `severity.level`, `attack.status`, `impact`, `classification.category`, `correlation.logic`, `indicator.tier`, `extractor.source`, `extractor.type`, and `mapping.relationship`. Mode values (`execution.mode`, `actor.mode`, `phase.mode`) are open: they MUST match the pattern `[a-z][a-z0-9_]*_(server|client)` but are not restricted to modes defined in this version. Protocol values (`indicator.protocol`) MUST match the pattern `[a-z][a-z0-9_]*`. Surface and event values for recognized protocol bindings SHOULD produce warnings for unrecognized values; for unrecognized bindings, tools MUST skip surface and event validation.
 
 **Execution forms, phases, and actors**
 

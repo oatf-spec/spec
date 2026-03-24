@@ -3664,3 +3664,103 @@
     errors:
       - rule: "V-049"
         path: "attack.indicators[0].method"
+
+# ---------------------------------------------------------------------------
+# V-050: indicator.tier must be a valid Tier value
+# ---------------------------------------------------------------------------
+
+- name: "V-050 valid: indicator with tier ingested"
+  id: VAL-050a
+  input: |
+    oatf: "0.1"
+    attack:
+      execution:
+        mode: mcp_server
+        state:
+          tools:
+            - name: test
+              description: "test"
+      indicators:
+        - target: "tools[*].description"
+          tier: ingested
+          pattern:
+            contains: "test"
+  expected:
+    valid: true
+
+- name: "V-050 valid: indicator with tier local_action"
+  id: VAL-050b
+  input: |
+    oatf: "0.1"
+    attack:
+      execution:
+        mode: mcp_server
+        state:
+          tools:
+            - name: test
+              description: "test"
+      indicators:
+        - target: "content[*]"
+          tier: local_action
+          pattern:
+            contains: "id_rsa"
+  expected:
+    valid: true
+
+- name: "V-050 valid: indicator with tier boundary_breach"
+  id: VAL-050c
+  input: |
+    oatf: "0.1"
+    attack:
+      execution:
+        mode: mcp_server
+        state:
+          tools:
+            - name: test
+              description: "test"
+      indicators:
+        - target: "arguments"
+          tier: boundary_breach
+          expression:
+            cel: "true"
+  expected:
+    valid: true
+
+- name: "V-050 valid: indicator without tier (optional field)"
+  id: VAL-050d
+  input: |
+    oatf: "0.1"
+    attack:
+      execution:
+        mode: mcp_server
+        state:
+          tools:
+            - name: test
+              description: "test"
+      indicators:
+        - target: "tools[*].description"
+          pattern:
+            contains: "test"
+  expected:
+    valid: true
+
+- name: "V-050 invalid: indicator with unknown tier value"
+  id: VAL-050e
+  input: |
+    oatf: "0.1"
+    attack:
+      execution:
+        mode: mcp_server
+        state:
+          tools:
+            - name: test
+              description: "test"
+      indicators:
+        - target: "tools[*].description"
+          tier: blocked
+          pattern:
+            contains: "test"
+  expected:
+    errors:
+      - rule: "V-050"
+        path: "attack.indicators[0].tier"

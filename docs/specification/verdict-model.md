@@ -51,6 +51,7 @@ Both indicator and attack verdicts carry metadata when produced by a conforming 
 ```yaml
 verdict:
   result: enum(exploited, not_exploited, partial, error)
+  max_tier: enum(ingested, local_action, boundary_breach)?
   indicator_verdicts:
     - indicator_id: string
       result: enum(matched, not_matched, error, skipped)
@@ -67,6 +68,8 @@ verdict:
 ```
 
 Conforming evaluation tools MUST include `evaluation_summary` in attack-level verdicts. The summary provides counts of each indicator result, enabling consumers to distinguish between "all indicators evaluated and none matched" (`not_exploited` with `skipped: 0`) and "most indicators were skipped due to missing protocol support" (`not_exploited` with a high `skipped` count). This prevents the `skipped → not_matched` aggregation rule ([§9.2](/specification/verdict-model/#92-attack-level-verdicts)) from masking evaluation gaps in dashboards and KPI reporting. The sum `matched + not_matched + error + skipped` MUST equal the number of indicators in `attack.indicators`.
+
+When at least one matched indicator has a `tier` value ([§6.5](/specification/indicators/#65-outcome-tier)), the verdict MUST include `max_tier`: the highest tier among matched indicators, using the ordering `ingested < local_action < boundary_breach`. When no matched indicator has a `tier`, or when the verdict result is `not_exploited`, `max_tier` is absent. This field provides immediate triage value: a verdict of `exploited` with `max_tier: boundary_breach` is qualitatively more urgent than one with `max_tier: ingested`.
 
 The verdict schema is not part of the OATF document itself. It is the output produced by conforming tools when they evaluate an OATF document against observed traffic. It is defined here to ensure interoperability between tools.
 
