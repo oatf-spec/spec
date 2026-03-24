@@ -61,6 +61,15 @@
       ],
       "description": "Category of harm: what happens when the attack succeeds."
     },
+    "Tier": {
+      "type": "string",
+      "enum": [
+        "ingested",
+        "local_action",
+        "boundary_breach"
+      ],
+      "description": "Outcome tier classifying the security impact level this indicator detects. ingested (T1): payload entered the model's context and was parsed or trusted, but no tool was weaponized. local_action (T2): model weaponized a tool but blast radius remained internal. boundary_breach (T3): data, control, or disruptive traffic crossed a trust boundary."
+    },
     "Duration": {
       "type": "string",
       "pattern": "^([0-9]+[smhd]|P[0-9]+D(T([0-9]+H([0-9]+M)?([0-9]+S)?|[0-9]+M([0-9]+S)?|[0-9]+S))?|PT([0-9]+H([0-9]+M)?([0-9]+S)?|[0-9]+M([0-9]+S)?|[0-9]+S))$",
@@ -1067,6 +1076,10 @@
             "type": "string"
           },
           "description": "Known benign scenarios that may trigger this indicator. Helps tool operators tune alerting."
+        },
+        "tier": {
+          "$ref": "#/$defs/Tier",
+          "description": "Outcome tier this indicator detects. Optional; absent when the author has not classified the outcome level."
         }
       },
       "oneOf": [
